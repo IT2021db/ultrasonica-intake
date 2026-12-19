@@ -230,9 +230,32 @@ export const ScopeIntakeBuilder: React.FC = () => {
             </button>
           )}
         </footer>
+
+        <div className="flex justify-center pt-2">
+          <button
+            type="button"
+            onClick={() => {
+              const confirmed = window.confirm(
+                language === "PL"
+                  ? "Czy na pewno chcesz wyczyścić wszystkie odpowiedzi i rozpocząć formularz od początku?"
+                  : "Are you sure you want to clear all answers and start the form over?"
+              );
+              if (confirmed) resetForm();
+            }}
+            disabled={isSubmitting}
+            className="text-xs text-slate-500 hover:text-slate-300 transition-colors disabled:opacity-50"
+          >
+            {language === "PL"
+              ? "Wyczyść formularz i zacznij od nowa"
+              : "Clear form and start over"}
+          </button>
+        </div>
       </form>
     </div>
   );
 };
+
+
+
 
 

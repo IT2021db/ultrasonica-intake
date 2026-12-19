@@ -69,6 +69,7 @@ export function useIntakeForm(endpoint = "/api/inquiries") {
   };
 
   const resetForm = () => {
+    localStorage.removeItem(DRAFT_KEY);
     setFormData(INITIAL_FORM_DATA);
     setErrors({});
     setSubmitError(null);
@@ -135,6 +136,8 @@ export function useIntakeForm(endpoint = "/api/inquiries") {
     resetForm,
   };
 }
+
+
 
 
 
