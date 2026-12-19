@@ -1,4 +1,5 @@
 ﻿import React from "react";
+import { useCallback } from "react";
 import { useIntakeForm } from "./useIntakeForm";
 import { Step1ProblemArea } from "./steps/Step1ProblemArea";
 import { Step2ProcessContext } from "./steps/Step2ProcessContext";
@@ -11,6 +12,27 @@ import { translations } from "../../i18n/translations";
 export const ScopeIntakeBuilder: React.FC = () => {
   const { language, setLanguage } = useLanguage();
   const t = translations[language].intake;
+  const handleReturn = useCallback(() => {
+    const previousPage = document.referrer;
+
+    if (previousPage) {
+      try {
+        const previousUrl = new URL(previousPage);
+
+        if (
+          previousUrl.hostname === "ultrasonica.eu" ||
+          previousUrl.hostname.endsWith(".ultrasonica.eu")
+        ) {
+          window.history.back();
+          return;
+        }
+      } catch {
+        // Nieprawidowy adres — przejd na stron gówn.
+      }
+    }
+
+    window.location.assign("https://ultrasonica.eu");
+  }, []);
 
   const {
     step,
@@ -68,6 +90,16 @@ export const ScopeIntakeBuilder: React.FC = () => {
         className="mx-auto max-w-2xl rounded-2xl border border-slate-800 bg-slate-900/80 p-6 sm:p-8 shadow-2xl space-y-6"
       >
         <header className="space-y-4 border-b border-slate-800 pb-6">
+          <button
+            type="button"
+            onClick={handleReturn}
+            className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-cyan-300 transition"
+          >
+            <span aria-hidden="true">←</span>
+            {language === "PL"
+              ? "Wróć do poprzedniej strony"
+              : "Back to previous page"}
+          </button>
           
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-3 flex-1">
@@ -202,3 +234,5 @@ export const ScopeIntakeBuilder: React.FC = () => {
     </div>
   );
 };
+
+
